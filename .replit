@@ -13,3 +13,35 @@ FILESYSTEM_DISK = "local"
 SESSION_DRIVER = "database"
 CACHE_STORE = "database"
 QUEUE_CONNECTION = "database"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Laravel App"
+
+[[workflows.workflow]]
+name = "Laravel App"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd /home/runner/workspace && php artisan serve --host=0.0.0.0 --port=5000"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 40255
+externalPort = 3000
