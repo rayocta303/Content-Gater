@@ -12,11 +12,11 @@ class AdminAuth
     public function handle(Request $request, Closure $next)
     {
         if (!AdminUser::exists()) {
-            return redirect('/admin/setup');
+            return redirect('/dashboard/setup');
         }
 
         if (!Auth::guard('admin')->check()) {
-            return redirect('/admin/login');
+            return redirect('/dashboard/login');
         }
 
         return $next($request);

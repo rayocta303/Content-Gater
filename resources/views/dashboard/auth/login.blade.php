@@ -24,7 +24,7 @@
             </div>
         @endif
 
-        <form action="/admin/login" method="POST">
+        <form action="/dashboard/login" method="POST">
             @csrf
             <div class="mb-4">
                 <label class="block text-gray-700 font-medium mb-2">Email</label>

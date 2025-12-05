@@ -1,0 +1,113 @@
+# InvalidArgumentException - Internal Server Error
+
+View [dashboard.profile] not found.
+
+PHP 8.4.10
+Laravel 12.41.1
+33d80a6d-f55b-4be3-9e06-4909557280c1-00-3926wu8wk9zvc.spock.replit.dev
+
+## Stack Trace
+
+0 - vendor/laravel/framework/src/Illuminate/View/FileViewFinder.php:138
+1 - vendor/laravel/framework/src/Illuminate/View/FileViewFinder.php:78
+2 - vendor/laravel/framework/src/Illuminate/View/Factory.php:150
+3 - vendor/laravel/framework/src/Illuminate/Foundation/helpers.php:1101
+4 - app/Http/Controllers/Dashboard/AuthController.php:81
+5 - vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php:46
+6 - vendor/laravel/framework/src/Illuminate/Routing/Route.php:265
+7 - vendor/laravel/framework/src/Illuminate/Routing/Route.php:211
+8 - vendor/laravel/framework/src/Illuminate/Routing/Router.php:822
+9 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:180
+10 - app/Http/Middleware/AdminAuth.php:22
+11 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+12 - vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php:50
+13 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+14 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/VerifyCsrfToken.php:87
+15 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+16 - vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php:48
+17 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+18 - vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php:120
+19 - vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php:63
+20 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+21 - vendor/laravel/framework/src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php:36
+22 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+23 - vendor/laravel/framework/src/Illuminate/Cookie/Middleware/EncryptCookies.php:74
+24 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+25 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:137
+26 - vendor/laravel/framework/src/Illuminate/Routing/Router.php:821
+27 - vendor/laravel/framework/src/Illuminate/Routing/Router.php:800
+28 - vendor/laravel/framework/src/Illuminate/Routing/Router.php:764
+29 - vendor/laravel/framework/src/Illuminate/Routing/Router.php:753
+30 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php:200
+31 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:180
+32 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php:21
+33 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php:31
+34 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+35 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php:21
+36 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php:51
+37 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+38 - vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php:27
+39 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+40 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php:109
+41 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+42 - vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php:48
+43 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+44 - vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php:58
+45 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+46 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php:22
+47 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+48 - vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php:26
+49 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:219
+50 - vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php:137
+51 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php:175
+52 - vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php:144
+53 - vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1220
+54 - public/index.php:20
+55 - vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php:23
+
+## Request
+
+GET /dashboard/profile
+
+## Headers
+
+* **host**: 33d80a6d-f55b-4be3-9e06-4909557280c1-00-3926wu8wk9zvc.spock.replit.dev
+* **user-agent**: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+* **accept**: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+* **accept-encoding**: gzip, deflate, br, zstd
+* **accept-language**: en-US,en;q=0.9
+* **cookie**: XSRF-TOKEN=eyJpdiI6IjNpNU0vWVNydzE5QzM0LzdzUzFsUXc9PSIsInZhbHVlIjoidEhIS3BnL3B0Z0p2VW00bFM4QThyaG5Na3Jza0ZkbkxkSkFrRzZOVXhwYjI3YVJBMlFCcUdQQzBSaUVCODU2TXhNclhMOWlraXozN0NXRTFwVTQ4WWFqWEVlYkNQNkR2M3RHRjd4bFhrU1lZbG5xUFFpZmdjM1YrcXRLKzc4V1AiLCJtYWMiOiJmOTcwY2ZhNjM2YmZkNmZlN2M1YTAzYzliZDc4Y2EzYzc2NzczYmM2OGI0ODNlYzlkZmZiYmZhNDQ3NWM0MDk3IiwidGFnIjoiIn0%3D; laravel-session=eyJpdiI6InJpUEl0a0d1UVNIRXlRZEZ2T2FpY1E9PSIsInZhbHVlIjoiRjltZFZrTmxpTWhSWUVUZjB3aW9CaHU4M0RWOGE5U1Z2eTlvQmdYTnhCN1AvYUFlY3diWUNlMW91aDBzbjdTN055NWhpWEdpS3JzS0dGWnJPZExLd0gzcEpLaWkxbTZoR1Q1WjJHbkZtN3IyNUpvckJ2MXVreTE4M1hTSElsTm4iLCJtYWMiOiJkMjk0ZTNmNDQ2YTNlN2M0Yzk1ZTA0NDhiYjRiNTk0ZTljNGZlOTI5ZjZjZDViMTA5OWY1NTVjOGQzMTE3NWQ4IiwidGFnIjoiIn0%3D
+* **referer**: https://33d80a6d-f55b-4be3-9e06-4909557280c1-00-3926wu8wk9zvc.spock.replit.dev/dashboard/settings
+* **sec-ch-ua**: "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+* **sec-ch-ua-mobile**: ?0
+* **sec-ch-ua-platform**: "Windows"
+* **sec-fetch-dest**: document
+* **sec-fetch-mode**: navigate
+* **sec-fetch-site**: same-origin
+* **sec-fetch-user**: ?1
+* **upgrade-insecure-requests**: 1
+* **x-forwarded-for**: 182.4.101.234, 10.82.6.194
+* **x-forwarded-proto**: https
+* **x-replit-user-bio**: 
+* **x-replit-user-id**: 
+* **x-replit-user-name**: 
+* **x-replit-user-profile-image**: 
+* **x-replit-user-roles**: 
+* **x-replit-user-teams**: 
+* **x-replit-user-url**: 
+
+## Route Context
+
+controller: App\Http\Controllers\Dashboard\AuthController@profile
+route name: dashboard.profile
+middleware: web, admin.auth
+
+## Route Parameters
+
+No route parameter data available.
+
+## Database Queries
+
+* sqlite - select * from "sessions" where "id" = '7swPnK41Y84zEXg9CLTz8icBOscFrWEiz5RTMA8v' limit 1 (0.46 ms)
+* sqlite - select exists(select * from "admin_users") as "exists" (0.06 ms)
+* sqlite - select * from "admin_users" where "id" = 1 limit 1 (0.06 ms)

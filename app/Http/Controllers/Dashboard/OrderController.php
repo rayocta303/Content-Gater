@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
@@ -16,7 +16,7 @@ class OrderController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return view('admin.orders.index', [
+        return view('dashboard.orders.index', [
             'orders' => $orders,
         ]);
     }
@@ -25,7 +25,7 @@ class OrderController extends Controller
     {
         $order->load('content');
         
-        return view('admin.orders.show', [
+        return view('dashboard.orders.show', [
             'order' => $order,
         ]);
     }
@@ -77,10 +77,58 @@ class OrderController extends Controller
                     'status' => $order->status,
                     'delivery' => $order->delivery_status,
                     'created_at' => $order->created_at->format('Y-m-d H:i'),
-                    'actions' => view('admin.orders.partials.actions', ['order' => $order])->render(),
+                    'actions' => view('dashboard.orders.partials.actions', ['order' => $order])->render(),
                 ];
             });
 
         return response()->json(['data' => $orders]);
+    }
+
+    public function export()
+    {
+        $orders = Order::with('content')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        $filename = 'orders_' . date('Y-m-d_His') . '.csv';
+        
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+        ];
+
+        $callback = function() use ($orders) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, ['ID', 'Content', 'Email', 'Telegram', 'Amount', 'Gateway', 'Status', 'Delivery', 'Created At']);
+            
+            foreach ($orders as $order) {
+                fputcsv($file, [
+                    $order->id,
+                    $order->content->title ?? 'Deleted',
+                    $order->email ?? '-',
+                    $order->telegram_username ?? '-',
+                    $order->formatted_amount,
+                    ucfirst($order->gateway ?? '-'),
+                    $order->status,
+                    $order->delivery_status,
+                    $order->created_at->format('Y-m-d H:i:s'),
+                ]);
+            }
+            
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    public function cancel(Order $order)
+    {
+        if ($order->status === 'paid') {
+            return back()->withErrors(['order' => 'Cannot cancel a paid order']);
+        }
+
+        $order->update(['status' => 'cancelled']);
+
+        return back()->with('success', 'Order cancelled successfully');
     }
 }

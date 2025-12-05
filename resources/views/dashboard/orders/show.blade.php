@@ -1,11 +1,11 @@
-@extends('layouts.admin')
+@extends('layouts.dashboard')
 
 @section('title', 'Order #' . $order->id)
 
 @section('content')
 <div class="max-w-2xl">
     <div class="flex items-center gap-4 mb-6">
-        <a href="/admin/orders" class="text-gray-500 hover:text-gray-700">
+        <a href="/dashboard/orders" class="text-gray-500 hover:text-gray-700">
             <i class="fas fa-arrow-left"></i>
         </a>
         <h1 class="text-2xl font-bold text-gray-800">Order #{{ $order->id }}</h1>
@@ -92,7 +92,7 @@
 
         <div class="flex gap-4">
             @if($order->email)
-                <form action="/admin/orders/{{ $order->id }}/resend" method="POST">
+                <form action="/dashboard/orders/{{ $order->id }}/resend" method="POST">
                     @csrf
                     <input type="hidden" name="method" value="email">
                     <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
@@ -101,7 +101,7 @@
                 </form>
             @endif
             @if($order->telegram_chat_id)
-                <form action="/admin/orders/{{ $order->id }}/resend" method="POST">
+                <form action="/dashboard/orders/{{ $order->id }}/resend" method="POST">
                     @csrf
                     <input type="hidden" name="method" value="telegram">
                     <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">

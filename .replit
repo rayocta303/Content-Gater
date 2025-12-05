@@ -8,11 +8,11 @@ expertMode = true
 APP_NAME = "Donate to Unlock"
 APP_ENV = "local"
 APP_DEBUG = "true"
-DB_CONNECTION = "pgsql"
+DB_CONNECTION = "sqlite"
 FILESYSTEM_DISK = "local"
-SESSION_DRIVER = "database"
-CACHE_STORE = "database"
-QUEUE_CONNECTION = "database"
+SESSION_DRIVER = "file"
+CACHE_STORE = "file"
+QUEUE_CONNECTION = "sync"
 
 [workflows]
 runButton = "Project"
@@ -43,5 +43,5 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 40255
+localPort = 39549
 externalPort = 3000

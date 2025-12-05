@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.dashboard')
 
 @section('title', 'Orders')
 
@@ -42,7 +42,7 @@
                     <td class="px-6 py-4 text-sm text-gray-600">{{ $order->delivery_status }}</td>
                     <td class="px-6 py-4 text-sm text-gray-500">{{ $order->created_at->format('M d, Y H:i') }}</td>
                     <td class="px-6 py-4">
-                        @include('admin.orders.partials.actions', ['order' => $order])
+                        @include('dashboard.orders.partials.actions', ['order' => $order])
                     </td>
                 </tr>
             @empty

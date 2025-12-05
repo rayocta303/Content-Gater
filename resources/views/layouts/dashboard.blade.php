@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Panel')</title>
+    <title>@yield('title', 'Dashboard')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
@@ -18,26 +18,29 @@
     <div class="flex min-h-screen">
         <aside class="w-64 bg-white shadow-lg fixed h-full">
             <div class="p-4 border-b">
-                <h1 class="text-xl font-bold text-gray-800">Admin Panel</h1>
+                <h1 class="text-xl font-bold text-gray-800">Dashboard</h1>
             </div>
             <nav class="p-4">
-                <a href="/admin/dashboard" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 {{ request()->is('admin/dashboard') ? 'active' : 'text-gray-700' }}">
+                <a href="/dashboard/home" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 {{ request()->is('dashboard/home') ? 'active' : 'text-gray-700' }}">
                     <i class="fas fa-chart-line w-5"></i> Dashboard
                 </a>
-                <a href="/admin/contents" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 {{ request()->is('admin/contents*') ? 'active' : 'text-gray-700' }}">
+                <a href="/dashboard/contents" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 {{ request()->is('dashboard/contents*') ? 'active' : 'text-gray-700' }}">
                     <i class="fas fa-file-alt w-5"></i> Contents
                 </a>
-                <a href="/admin/orders" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 {{ request()->is('admin/orders*') ? 'active' : 'text-gray-700' }}">
+                <a href="/dashboard/orders" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 {{ request()->is('dashboard/orders*') ? 'active' : 'text-gray-700' }}">
                     <i class="fas fa-shopping-cart w-5"></i> Orders
                 </a>
-                <a href="/admin/settings" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 {{ request()->is('admin/settings*') ? 'active' : 'text-gray-700' }}">
+                <a href="/dashboard/settings" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 {{ request()->is('dashboard/settings*') ? 'active' : 'text-gray-700' }}">
                     <i class="fas fa-cog w-5"></i> Settings
                 </a>
                 <hr class="my-4">
+                <a href="/dashboard/profile" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 {{ request()->is('dashboard/profile*') ? 'active' : 'text-gray-700' }}">
+                    <i class="fas fa-user w-5"></i> Profile
+                </a>
                 <a href="/" target="_blank" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg mb-1 text-gray-700">
                     <i class="fas fa-external-link-alt w-5"></i> View Site
                 </a>
-                <form action="/admin/logout" method="POST">
+                <form action="/dashboard/logout" method="POST">
                     @csrf
                     <button type="submit" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50">
                         <i class="fas fa-sign-out-alt w-5"></i> Logout

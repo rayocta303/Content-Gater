@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
@@ -18,7 +18,7 @@ class SettingController extends Controller
             $settings[$key] = Setting::get($key, $default);
         }
 
-        return view('admin.settings.index', [
+        return view('dashboard.settings.index', [
             'settings' => $settings,
         ]);
     }
@@ -107,5 +107,46 @@ class SettingController extends Controller
         }
 
         return back()->with('success', 'Telegram settings updated');
+    }
+
+    public function testEmail(Request $request)
+    {
+        $request->validate([
+            'test_email' => 'required|email',
+        ]);
+
+        try {
+            $emailService = new \App\Services\EmailService();
+            $emailService->updateMailConfig();
+            
+            \Illuminate\Support\Facades\Mail::raw('This is a test email from your Donate platform.', function ($message) use ($request) {
+                $message->to($request->test_email)
+                    ->subject('Test Email - Donate Platform');
+            });
+
+            return back()->with('success', 'Test email sent successfully to ' . $request->test_email);
+        } catch (\Exception $e) {
+            return back()->withErrors(['email' => 'Failed to send test email: ' . $e->getMessage()]);
+        }
+    }
+
+    public function testTelegram(Request $request)
+    {
+        $request->validate([
+            'test_chat_id' => 'required|string',
+        ]);
+
+        try {
+            $telegram = new TelegramService();
+            $result = $telegram->sendMessage($request->test_chat_id, "This is a test message from your Donate platform.");
+
+            if ($result) {
+                return back()->with('success', 'Test message sent successfully');
+            }
+            
+            return back()->withErrors(['telegram' => 'Failed to send test message']);
+        } catch (\Exception $e) {
+            return back()->withErrors(['telegram' => 'Failed to send test message: ' . $e->getMessage()]);
+        }
     }
 }

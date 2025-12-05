@@ -1,11 +1,11 @@
-@extends('layouts.admin')
+@extends('layouts.dashboard')
 
 @section('title', 'Contents')
 
 @section('content')
 <div class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold text-gray-800">Contents</h1>
-    <a href="/admin/contents/create" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+    <a href="/dashboard/contents/create" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
         <i class="fas fa-plus mr-2"></i> Add Content
     </a>
 </div>
@@ -58,16 +58,16 @@
                     <td class="px-6 py-4 text-gray-600">{{ $content->orders->count() }}</td>
                     <td class="px-6 py-4">
                         <div class="flex gap-2">
-                            <a href="/admin/contents/{{ $content->id }}/edit" class="text-indigo-600 hover:text-indigo-800">
+                            <a href="/dashboard/contents/{{ $content->id }}/edit" class="text-indigo-600 hover:text-indigo-800">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <form action="/admin/contents/{{ $content->id }}/toggle" method="POST" class="inline">
+                            <form action="/dashboard/contents/{{ $content->id }}/toggle" method="POST" class="inline">
                                 @csrf
                                 <button type="submit" class="text-yellow-600 hover:text-yellow-800" title="{{ $content->is_active ? 'Deactivate' : 'Activate' }}">
                                     <i class="fas fa-{{ $content->is_active ? 'eye-slash' : 'eye' }}"></i>
                                 </button>
                             </form>
-                            <form action="/admin/contents/{{ $content->id }}" method="POST" class="inline" onsubmit="return confirm('Are you sure?')">
+                            <form action="/dashboard/contents/{{ $content->id }}" method="POST" class="inline" onsubmit="return confirm('Are you sure?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-red-600 hover:text-red-800">
@@ -80,7 +80,7 @@
             @empty
                 <tr>
                     <td colspan="6" class="px-6 py-8 text-center text-gray-500">
-                        No contents yet. <a href="/admin/contents/create" class="text-indigo-600">Add your first content</a>
+                        No contents yet. <a href="/dashboard/contents/create" class="text-indigo-600">Add your first content</a>
                     </td>
                 </tr>
             @endforelse

@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.dashboard')
 
 @section('title', 'Add Content')
 
@@ -6,7 +6,7 @@
 <div class="max-w-2xl">
     <h1 class="text-2xl font-bold text-gray-800 mb-6">Add Content</h1>
 
-    <form action="/admin/contents" method="POST" enctype="multipart/form-data" class="bg-white rounded-xl shadow p-6">
+    <form action="/dashboard/contents" method="POST" enctype="multipart/form-data" class="bg-white rounded-xl shadow p-6">
         @csrf
         
         <div class="mb-4">
@@ -74,7 +74,7 @@
             <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">
                 Create Content
             </button>
-            <a href="/admin/contents" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition">
+            <a href="/dashboard/contents" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition">
                 Cancel
             </a>
         </div>

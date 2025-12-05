@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.dashboard')
 
 @section('title', 'Settings')
 
@@ -8,7 +8,7 @@
 <div class="space-y-6">
     <div class="bg-white rounded-xl shadow p-6">
         <h2 class="text-lg font-semibold text-gray-800 mb-4">General Settings</h2>
-        <form action="/admin/settings/general" method="POST">
+        <form action="/dashboard/settings/general" method="POST">
             @csrf
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <div>
@@ -52,7 +52,7 @@
 
     <div class="bg-white rounded-xl shadow p-6">
         <h2 class="text-lg font-semibold text-gray-800 mb-4">Payment Gateways</h2>
-        <form action="/admin/settings/payment" method="POST">
+        <form action="/dashboard/settings/payment" method="POST">
             @csrf
             <div class="mb-6 pb-6 border-b">
                 <h3 class="font-medium text-gray-700 mb-3">Midtrans</h3>
@@ -97,7 +97,7 @@
 
     <div class="bg-white rounded-xl shadow p-6">
         <h2 class="text-lg font-semibold text-gray-800 mb-4">Email Settings (SMTP)</h2>
-        <form action="/admin/settings/email" method="POST">
+        <form action="/dashboard/settings/email" method="POST">
             @csrf
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <div>
@@ -145,7 +145,7 @@
 
     <div class="bg-white rounded-xl shadow p-6">
         <h2 class="text-lg font-semibold text-gray-800 mb-4">Telegram Bot</h2>
-        <form action="/admin/settings/telegram" method="POST">
+        <form action="/dashboard/settings/telegram" method="POST">
             @csrf
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <div>

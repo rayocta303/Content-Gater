@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\Content;
@@ -13,14 +13,34 @@ class ContentController extends Controller
     {
         $contents = Content::orderBy('created_at', 'desc')->get();
         
-        return view('admin.contents.index', [
+        return view('dashboard.contents.index', [
             'contents' => $contents,
         ]);
     }
 
+    public function data()
+    {
+        $contents = Content::withCount('orders')
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($content) {
+                return [
+                    'id' => $content->id,
+                    'title' => $content->title,
+                    'price' => $content->formatted_price,
+                    'expiry' => $content->expiry_type === 'none' ? 'Permanent' : ($content->expiry_hours . 'h'),
+                    'status' => $content->is_active ? 'Active' : 'Inactive',
+                    'orders' => $content->orders_count,
+                    'created_at' => $content->created_at->format('Y-m-d H:i'),
+                ];
+            });
+
+        return response()->json(['data' => $contents]);
+    }
+
     public function create()
     {
-        return view('admin.contents.create');
+        return view('dashboard.contents.create');
     }
 
     public function store(Request $request)
@@ -64,12 +84,12 @@ class ContentController extends Controller
             'is_active' => $request->boolean('is_active', true),
         ]);
 
-        return redirect('/admin/contents')->with('success', 'Content created successfully');
+        return redirect('/dashboard/contents')->with('success', 'Content created successfully');
     }
 
     public function edit(Content $content)
     {
-        return view('admin.contents.edit', [
+        return view('dashboard.contents.edit', [
             'content' => $content,
         ]);
     }
@@ -117,7 +137,7 @@ class ContentController extends Controller
 
         $content->update($data);
 
-        return redirect('/admin/contents')->with('success', 'Content updated successfully');
+        return redirect('/dashboard/contents')->with('success', 'Content updated successfully');
     }
 
     public function destroy(Content $content)
@@ -131,7 +151,7 @@ class ContentController extends Controller
         
         $content->delete();
 
-        return redirect('/admin/contents')->with('success', 'Content deleted successfully');
+        return redirect('/dashboard/contents')->with('success', 'Content deleted successfully');
     }
 
     public function toggle(Content $content)
