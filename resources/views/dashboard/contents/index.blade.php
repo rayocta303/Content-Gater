@@ -10,7 +10,8 @@
     </a>
 </div>
 
-<div class="bg-white rounded-xl shadow overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm border border-gray-200">
+    <div class="table-container">
     <table class="w-full" id="contentsTable">
         <thead class="bg-gray-50">
             <tr>
@@ -86,6 +87,7 @@
             @endforelse
         </tbody>
     </table>
+    </div>
 </div>
 
 @push('scripts')

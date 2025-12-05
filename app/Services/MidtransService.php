@@ -17,9 +17,9 @@ class MidtransService
 
     public function __construct()
     {
-        $this->serverKey = Setting::get('midtrans_server_key', '');
-        $this->clientKey = Setting::get('midtrans_client_key', '');
-        $this->isProduction = Setting::get('midtrans_is_production', '0') === '1';
+        $this->serverKey = Setting::get('midtrans_server_key') ?? '';
+        $this->clientKey = Setting::get('midtrans_client_key') ?? '';
+        $this->isProduction = (Setting::get('midtrans_is_production') ?? '0') === '1';
         
         $this->apiUrl = $this->isProduction 
             ? 'https://api.midtrans.com/v2'
@@ -57,15 +57,25 @@ class MidtransService
         $content = $order->content;
         $orderId = 'ORDER-' . $order->id . '-' . time();
         
+        $currency = strtoupper($order->currency);
+        $amount = (float) $order->amount;
+        
+        if ($currency !== 'IDR') {
+            $currencyService = new CurrencyService();
+            $amount = $currencyService->convertToIDR($amount, $currency);
+        }
+        
+        $grossAmount = (int) $amount;
+        
         $params = [
             'transaction_details' => [
                 'order_id' => $orderId,
-                'gross_amount' => (int) $order->amount,
+                'gross_amount' => $grossAmount,
             ],
             'item_details' => [
                 [
                     'id' => 'content-' . $content->id,
-                    'price' => (int) $order->amount,
+                    'price' => $grossAmount,
                     'quantity' => 1,
                     'name' => substr($content->title, 0, 50),
                 ]

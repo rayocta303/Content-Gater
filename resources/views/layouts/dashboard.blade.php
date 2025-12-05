@@ -12,6 +12,46 @@
     <style>
         .sidebar-link.active { background-color: rgb(79 70 229); color: white; }
         .sidebar-link:hover:not(.active) { background-color: rgb(238 242 255); }
+        .table-container { 
+            overflow-x: auto; 
+            margin: 0 -1rem;
+            padding: 0 1rem;
+        }
+        @media (min-width: 1024px) {
+            .table-container { 
+                margin: 0;
+                padding: 0;
+            }
+        }
+        .dataTables_wrapper { 
+            padding: 1rem;
+        }
+        .dataTables_wrapper .dataTables_filter input {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            margin-left: 0.5rem;
+        }
+        .dataTables_wrapper .dataTables_length select {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 0.25rem 2rem 0.25rem 0.5rem;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            border-radius: 0.375rem;
+            padding: 0.5rem 1rem;
+            margin: 0 0.125rem;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: rgb(79 70 229) !important;
+            border-color: rgb(79 70 229) !important;
+            color: white !important;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current) {
+            background: rgb(238 242 255) !important;
+            border-color: rgb(238 242 255) !important;
+            color: rgb(79 70 229) !important;
+        }
     </style>
 </head>
 <body class="bg-gray-100">
@@ -50,9 +90,22 @@
         </aside>
 
         <main class="flex-1 ml-64 p-8">
+            @if(config('app.demo_mode'))
+                <div class="mb-4 p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg flex items-center gap-3">
+                    <i class="fas fa-info-circle text-amber-600"></i>
+                    <span><strong>Demo Mode:</strong> Changes are disabled. This is a demonstration environment.</span>
+                </div>
+            @endif
+
             @if(session('success'))
                 <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
                     {{ session('success') }}
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+                    {{ session('error') }}
                 </div>
             @endif
 

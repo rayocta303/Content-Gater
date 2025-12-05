@@ -9,18 +9,51 @@ use Illuminate\Http\Request;
 
 class SettingController extends Controller
 {
+    protected array $sensitiveKeys = [
+        'midtrans_server_key',
+        'midtrans_client_key',
+        'paypal_client_id',
+        'paypal_client_secret',
+        'smtp_password',
+        'telegram_bot_token',
+    ];
+
     public function index()
     {
         $defaults = Setting::getDefaults();
         $settings = [];
+        $hasCredentials = [];
         
         foreach ($defaults as $key => $default) {
-            $settings[$key] = Setting::get($key, $default);
+            $value = Setting::get($key, $default);
+            
+            if (in_array($key, $this->sensitiveKeys)) {
+                $hasCredentials[$key] = !empty($value);
+                $settings[$key] = $this->maskCredential($value);
+            } else {
+                $settings[$key] = $value;
+            }
         }
 
         return view('dashboard.settings.index', [
             'settings' => $settings,
+            'hasCredentials' => $hasCredentials,
+            'demoMode' => config('app.demo_mode'),
         ]);
+    }
+
+    protected function maskCredential(?string $value): string
+    {
+        if (empty($value)) {
+            return '';
+        }
+        
+        $length = strlen($value);
+        if ($length <= 8) {
+            return str_repeat('*', $length);
+        }
+        
+        return str_repeat('*', $length - 4) . substr($value, -4);
     }
 
     public function update(Request $request)
@@ -48,21 +81,31 @@ class SettingController extends Controller
 
     public function updatePayment(Request $request)
     {
-        $settings = $request->only([
-            'midtrans_server_key',
-            'midtrans_client_key',
-            'midtrans_is_production',
-            'paypal_client_id',
-            'paypal_client_secret',
-            'paypal_is_production',
-        ]);
-
+        $settings = [];
+        
         $settings['midtrans_is_production'] = $request->boolean('midtrans_is_production') ? '1' : '0';
         $settings['paypal_is_production'] = $request->boolean('paypal_is_production') ? '1' : '0';
+
+        $sensitiveFields = ['midtrans_server_key', 'midtrans_client_key', 'paypal_client_id', 'paypal_client_secret'];
+        
+        foreach ($sensitiveFields as $field) {
+            $value = $request->input($field);
+            if (!empty($value) && !$this->isMaskedValue($value)) {
+                $settings[$field] = $value;
+            }
+        }
 
         Setting::setMany($settings, 'payment');
 
         return back()->with('success', 'Payment settings updated');
+    }
+
+    protected function isMaskedValue(?string $value): bool
+    {
+        if (empty($value)) {
+            return false;
+        }
+        return preg_match('/^\*+/', $value) === 1;
     }
 
     public function updateEmail(Request $request)
@@ -80,11 +123,15 @@ class SettingController extends Controller
             'smtp_host',
             'smtp_port',
             'smtp_username',
-            'smtp_password',
             'smtp_encryption',
             'smtp_from_email',
             'smtp_from_name',
         ]);
+
+        $password = $request->input('smtp_password');
+        if (!empty($password) && !$this->isMaskedValue($password)) {
+            $settings['smtp_password'] = $password;
+        }
 
         Setting::setMany($settings, 'email');
 
@@ -93,14 +140,21 @@ class SettingController extends Controller
 
     public function updateTelegram(Request $request)
     {
-        $settings = $request->only([
-            'telegram_bot_token',
-            'telegram_bot_username',
-        ]);
+        $settings = [
+            'telegram_bot_username' => $request->input('telegram_bot_username'),
+        ];
+
+        $token = $request->input('telegram_bot_token');
+        $tokenChanged = false;
+        
+        if (!empty($token) && !$this->isMaskedValue($token)) {
+            $settings['telegram_bot_token'] = $token;
+            $tokenChanged = true;
+        }
 
         Setting::setMany($settings, 'telegram');
 
-        if ($request->filled('telegram_bot_token')) {
+        if ($tokenChanged) {
             $telegram = new TelegramService();
             $webhookUrl = url('/webhook/telegram');
             $telegram->setWebhook($webhookUrl);
@@ -148,5 +202,24 @@ class SettingController extends Controller
         } catch (\Exception $e) {
             return back()->withErrors(['telegram' => 'Failed to send test message: ' . $e->getMessage()]);
         }
+    }
+
+    public function updateExchangeRates(Request $request)
+    {
+        $request->validate([
+            'exchange_rate_usd_to_idr' => 'required|numeric|min:1000|max:100000',
+            'exchange_rate_eur_to_idr' => 'required|numeric|min:1000|max:100000',
+            'exchange_rate_gbp_to_idr' => 'required|numeric|min:1000|max:100000',
+        ]);
+
+        $settings = [
+            'exchange_rate_usd_to_idr' => (string) (int) $request->input('exchange_rate_usd_to_idr'),
+            'exchange_rate_eur_to_idr' => (string) (int) $request->input('exchange_rate_eur_to_idr'),
+            'exchange_rate_gbp_to_idr' => (string) (int) $request->input('exchange_rate_gbp_to_idr'),
+        ];
+
+        Setting::setMany($settings, 'payment');
+
+        return back()->with('success', 'Exchange rates updated');
     }
 }

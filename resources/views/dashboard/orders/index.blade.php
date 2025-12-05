@@ -5,7 +5,8 @@
 @section('content')
 <h1 class="text-2xl font-bold text-gray-800 mb-6">Orders</h1>
 
-<div class="bg-white rounded-xl shadow overflow-hidden">
+<div class="bg-white rounded-xl shadow-sm border border-gray-200">
+    <div class="table-container">
     <table class="w-full" id="ordersTable">
         <thead class="bg-gray-50">
             <tr>
@@ -52,6 +53,7 @@
             @endforelse
         </tbody>
     </table>
+    </div>
 </div>
 
 @push('scripts')

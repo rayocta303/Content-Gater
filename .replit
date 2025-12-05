@@ -13,6 +13,7 @@ FILESYSTEM_DISK = "local"
 SESSION_DRIVER = "file"
 CACHE_STORE = "file"
 QUEUE_CONNECTION = "sync"
+DEMO_MODE = "false"
 
 [workflows]
 runButton = "Project"
@@ -45,3 +46,7 @@ externalPort = 80
 [[ports]]
 localPort = 39549
 externalPort = 3000
+
+[[ports]]
+localPort = 43563
+externalPort = 3001

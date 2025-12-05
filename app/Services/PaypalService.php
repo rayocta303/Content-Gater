@@ -16,9 +16,9 @@ class PaypalService
 
     public function __construct()
     {
-        $this->clientId = Setting::get('paypal_client_id', '');
-        $this->clientSecret = Setting::get('paypal_client_secret', '');
-        $this->isProduction = Setting::get('paypal_is_production', '0') === '1';
+        $this->clientId = Setting::get('paypal_client_id') ?? '';
+        $this->clientSecret = Setting::get('paypal_client_secret') ?? '';
+        $this->isProduction = (Setting::get('paypal_is_production') ?? '0') === '1';
         
         $this->apiUrl = $this->isProduction 
             ? 'https://api-m.paypal.com'

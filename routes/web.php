@@ -38,7 +38,7 @@ Route::prefix('dashboard')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
     Route::post('/logout', [AuthController::class, 'logout'])->name('dashboard.logout');
 
-    Route::middleware('admin.auth')->group(function () {
+    Route::middleware(['admin.auth', 'demo.mode'])->group(function () {
         Route::get('/home', [DashboardController::class, 'index'])->name('dashboard.home');
         Route::get('/stats', [DashboardController::class, 'stats'])->name('dashboard.stats');
         Route::get('/chart', [DashboardController::class, 'chart'])->name('dashboard.chart');
@@ -64,6 +64,7 @@ Route::prefix('dashboard')->group(function () {
         Route::post('/settings/payment', [SettingController::class, 'updatePayment'])->name('dashboard.settings.payment');
         Route::post('/settings/email', [SettingController::class, 'updateEmail'])->name('dashboard.settings.email');
         Route::post('/settings/telegram', [SettingController::class, 'updateTelegram'])->name('dashboard.settings.telegram');
+        Route::post('/settings/exchange-rates', [SettingController::class, 'updateExchangeRates'])->name('dashboard.settings.exchange-rates');
         Route::post('/settings/test-email', [SettingController::class, 'testEmail'])->name('dashboard.settings.test-email');
         Route::post('/settings/test-telegram', [SettingController::class, 'testTelegram'])->name('dashboard.settings.test-telegram');
         

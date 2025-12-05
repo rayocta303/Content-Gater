@@ -17,6 +17,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Demo Mode
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, this prevents manual changes to settings, content, orders,
+    | and profile via the dashboard. System-triggered actions like payments,
+    | webhooks, and frontend orders still work normally.
+    |
+    */
+
+    'demo_mode' => env('DEMO_MODE', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |

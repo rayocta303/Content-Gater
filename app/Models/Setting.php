@@ -68,6 +68,9 @@ class Setting extends Model
             'smtp_from_name' => '',
             'default_expiry_type' => 'none',
             'platform_fee_percent' => '0',
+            'exchange_rate_usd_to_idr' => '16000',
+            'exchange_rate_eur_to_idr' => '17500',
+            'exchange_rate_gbp_to_idr' => '20000',
         ];
     }
 }
